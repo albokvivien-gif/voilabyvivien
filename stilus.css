@@ -196,12 +196,12 @@ form.f{background:var(--paper);border:1px solid var(--line);padding:34px}
 @media (max-width:620px){.nav a.home{display:none}}
 
 /* ---------- kezdőlap: kollekció + galéria/receptek ---------- */
-.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;max-width:900px;margin-inline:auto}
 .minis a{text-decoration:none;display:block;background:#FDFDFD;border:1px solid var(--line);transition:border-color .2s}
 .minis a:hover,.minis a:focus-visible{border-color:var(--gold);outline:none}
 .minis img{aspect-ratio:4/5;width:100%;object-fit:cover}
 .minis span{display:block;font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.2;padding:12px 12px 16px;text-wrap:balance;background:var(--paper);border-top:1px solid var(--line-2)}
-@media (max-width:760px){.minis{grid-template-columns:repeat(2,1fr);gap:12px}.minis span{font-size:17px}}
+@media (max-width:760px){.minis{grid-template-columns:repeat(3,1fr);gap:8px}.minis span{font-size:14px;padding:8px 6px 10px}}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .duo a{text-decoration:none;display:block;padding:40px 36px;border:1px solid var(--line);background:var(--ivory);transition:border-color .2s}
 .duo a:hover,.duo a:focus-visible{border-color:var(--gold);outline:none}
@@ -211,7 +211,7 @@ form.f{background:var(--paper);border:1px solid var(--line);padding:34px}
 
 /* ---------- rendelés: kollekció ---------- */
 .kollekcio{padding-block:64px 40px}
-.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;max-width:1080px;margin-inline:auto}
 @media (max-width:1000px){.dgrid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.dgrid{grid-template-columns:1fr}}
 .dcard{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line)}
