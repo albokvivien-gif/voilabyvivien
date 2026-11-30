@@ -1,0 +1,5 @@
+// Karácsonyi kínálat képei – ezt a fájlt a "Weboldal frissítése" program írja újra
+// a "Karácsonyi képek" mappa almappáiból (almappa = termék, a képek fájlnév szerinti sorrendben).
+window.KARACSONY_KEPEK = {
+  "pisztacias-zserbo": ["pisztacias-zserbo--01-szelet.jpg", "pisztacias-zserbo--02-szeletek.jpg"]
+};

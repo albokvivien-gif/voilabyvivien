@@ -23,7 +23,7 @@
       <img src="kepek/monogram.webp" alt="" width="41" height="112">
       <span><b>VOILA</b><i>by Vivien · Pâtisserie</i></span>
     </a>
-    <nav class="nav" aria-label="Fő menü"><a href="index.html" class="home">Kezdőlap</a><a href="galeria.html">Galéria</a><a href="receptek.html">Receptek</a><a href="vacsoraestek.html">Vacsoraestek</a><a href="rendeles.html" aria-current="page">Rendelés</a></nav>
+    <nav class="nav" aria-label="Fő menü"><a href="index.html" class="home">Kezdőlap</a><a href="galeria.html">Galéria</a><a href="receptek.html">Receptek</a><a href="karacsony.html">Karácsony</a><a href="rendeles.html" aria-current="page">Rendelés</a></nav>
   </div>
 </header>
 <main id="tartalom">
@@ -163,6 +163,13 @@ document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',(
   const u=document.getElementById('f-uzenet'); if(u&&a.dataset.box&&!u.value.trim()) u.value='A '+a.dataset.box.replace(/^./,m=>m.toLowerCase())+' érdekelne.';
   setTimeout(()=>{const n=document.querySelector('input[name=nev]'); if(n) n.focus({preventScroll:true});},400);
 }));
+(function(){ // a Karácsony oldalról érkező érdeklődés előtöltése
+  const k=new URLSearchParams(location.search).get('karacsony'); if(!k) return;
+  const u=document.getElementById('f-uzenet'); if(u&&!u.value.trim()) u.value='Szeretném megrendelni a karácsonyi kínálatból: '+k+'.';
+  const d=document.getElementById('f-datum'); if(d) d.required=true; // rendelésnél kell az átvétel napja
+  const b=document.querySelector('#urlapForm button[type=submit]'); if(b) b.textContent='Rendelés elküldése';
+  const a=document.getElementById('f-alkalom'); if(a) for(const o of a.options){ if(/karácsony/i.test(o.text)){ a.value=o.value||o.text; break; } }
+})();
 </script>
 </main>
 <footer class="site-foot">
@@ -171,7 +178,7 @@ document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',(
     <nav aria-label="Lábléc">
       <a href="galeria.html">Galéria</a>
       <a href="receptek.html">Receptek</a>
-      <a href="vacsoraestek.html">Vacsoraestek</a>
+      <a href="karacsony.html">Karácsony</a>
       <a href="rendeles.html">Rendelés</a>
       <a href="https://www.instagram.com/voila.by.vivi/" rel="noopener">Instagram</a>
       <a href="impresszum.html">Impresszum</a>
