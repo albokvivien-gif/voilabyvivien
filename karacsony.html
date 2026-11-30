@@ -72,8 +72,8 @@
         <div class="xfoot">
           <label class="xsize"><span>Kiszerelés</span>
             <select>
-              <option value="4 szeletes doboz" data-ar="3 490 Ft" data-egyseg="/ 4 szeletes doboz">4 szeletes doboz</option>
-              <option value="fél kg" data-ar="5 990 Ft" data-egyseg="/ fél kg">Fél kg</option>
+              <option value="4 szeletes doboz" data-ar="3 490 Ft" data-egyseg="/ 4 szeletes doboz" data-kep="1">4 szeletes doboz</option>
+              <option value="fél kg" data-ar="6 490 Ft" data-egyseg="/ fél kg" data-kep="2">Fél kg</option>
             </select>
           </label>
           <div class="xpricerow"><p class="dprice"><b class="xar">3 490 Ft</b> <span class="xegyseg">/ 4 szeletes doboz</span></p><a class="btn dark xkerd" href="rendeles.html#urlap">Megrendelem</a></div>
@@ -136,6 +136,7 @@
       }
       box.appendChild(prev); box.appendChild(next); box.appendChild(dots);
       var go = function(i){ i = Math.max(0, Math.min(n - 1, i)); track.scrollTo({left: i * track.clientWidth}); };
+      card._go = go; card._kepek = list.length;
       var cur = function(){ return Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); };
       var mark = function(){
         var c = cur();
@@ -155,7 +156,11 @@
       if (sel) { var o = sel.options[sel.selectedIndex]; ar.textContent = o.dataset.ar; egy.textContent = o.dataset.egyseg; }
       link.href = 'rendeles.html?karacsony=' + encodeURIComponent(nev + ' – ' + kisz + ' (' + ar.textContent + ')') + '#urlap';
     };
-    if (sel) sel.addEventListener('change', upd);
+    if (sel) sel.addEventListener('change', function(){
+      upd();
+      var k = +sel.options[sel.selectedIndex].dataset.kep; // data-kep: hányadik képre lapozzon (1-től)
+      if (k && card._go && k <= card._kepek) card._go(k - 1);
+    });
     upd();
   });
 })();
