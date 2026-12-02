@@ -13,8 +13,8 @@
 <link rel="icon" href="kepek/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="kepek/apple-touch-icon.png">
 <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stilus.css?v=20261130c">
-<link rel="stylesheet" href="karacsony/karacsony.css?v=20261203j">
+<link rel="stylesheet" href="stilus.css?v=20261203d">
+<link rel="stylesheet" href="karacsony/karacsony.css?v=20261203k">
 </head>
 <body>
 <a class="skip" href="#tartalom">Ugrás a tartalomra</a>
@@ -36,6 +36,7 @@
     <h1>Ünnepi desszertek</h1>
     <p class="lede">Kézzel, kis tételben, rendelésre – az ünnepi asztalra vagy ajándékba.</p>
   </div>
+  <button type="button" class="xzene" id="xzene" aria-pressed="false" aria-label="Karácsonyi dallam be- és kikapcsolása"><span class="xzene-ikon" aria-hidden="true">&#9835;</span><span class="xzene-szoveg">Dallam</span></button>
 </section>
 
 <section class="xmas">
@@ -210,6 +211,7 @@
   </div>
 </section>
 <script src="karacsony/kepek.js?v=20261203a"></script>
+<script src="karacsony/dallam.js?v=20261203a" defer></script>
 <script>
 (function(){
   var KEPEK = window.KARACSONY_KEPEK || {};

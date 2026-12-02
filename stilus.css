@@ -380,3 +380,8 @@ form.f{background:var(--paper);border:1px solid var(--line);padding:34px}
 @media (prefers-reduced-motion:reduce){
   .plate i,.rh h1 .iv path{animation:none}.rh h1 .iv path{stroke-dashoffset:0}
 }
+
+/* 2026-12-03: a Karácsony menüpont arany kerettel kiemelve (Vivien kérése) */
+.nav a[href="karacsony.html"]{color:var(--gold);border:1px solid var(--gold);padding-inline:14px;margin-inline:6px}
+.nav a[href="karacsony.html"]:hover,.nav a[href="karacsony.html"]:focus-visible{background:var(--gold);color:var(--mast);border-color:var(--gold)}
+.nav a[href="karacsony.html"][aria-current="page"]{background:var(--gold);color:var(--mast);border-color:var(--gold)}
