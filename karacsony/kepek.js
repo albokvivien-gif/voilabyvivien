@@ -3,5 +3,6 @@
 window.KARACSONY_KEPEK = {
   "pisztacias-zserbo": ["pisztacias-zserbo--01-szelet.jpg", "pisztacias-zserbo--02-oldalrol.jpg", "pisztacias-zserbo--03-szeletek.jpg", "pisztacias-zserbo--04-kezben.jpg"],
   "pekandios-tarte": ["pekandios-tarte--01-egesz-tarte.jpg", "pekandios-tarte--02-talcan.jpg", "pekandios-tarte--03-kozelrol.jpg", "pekandios-tarte--04-felulrol.jpg", "pekandios-tarte--05-metszet.jpg"],
-  "klasszikus-zserbo": ["klasszikus-zserbo--01-szelet.jpg", "klasszikus-zserbo--02-tanyeron.jpg", "klasszikus-zserbo--03-fel-kg.jpg"]
+  "klasszikus-zserbo": ["klasszikus-zserbo--01-szelet.jpg", "klasszikus-zserbo--02-tanyeron.jpg", "klasszikus-zserbo--03-fel-kg.jpg"],
+  "madeleine-fa": ["madeleine-fa--01-madeleine-fa.jpg"]
 };

@@ -36,7 +36,7 @@
 .xbody .btn{padding:13px 20px 11px}
 
 /* 2026-12-03: rendelési feltételek doboz, limitált jelölés, csomagolásválasztó */
-.xinfo{padding:34px 0 6px}
+.xinfo{padding:10px 0 70px}
 .xinfo-box{border:1px solid var(--line);background:var(--paper);padding:26px 30px;max-width:900px;margin:0 auto}
 .xinfo-box h2{font-size:26px;margin:0 0 14px}
 .xinfo-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -44,6 +44,36 @@
 .xinfo-list b{display:inline-block;min-width:112px;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink);margin-right:8px}
 .xinfo-note{font-size:14px;color:var(--muted);margin:14px 0 0}
 .xinfo-note a{color:var(--gold-ink)}
-.xbadge{display:inline-block;background:#7A1E2B;color:#fff;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px;margin:0 0 10px}
+.xbadge{display:inline-block;align-self:flex-start;width:fit-content;background:#7A1E2B;color:#fff;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px;margin:0 0 10px}
 .xsize.xpack{margin-top:12px}
 @media (max-width:640px){.xinfo-box{padding:20px 18px}.xinfo-list b{display:block;margin:0 0 2px}}
+
+/* 2026-12-03: karácsonyi fejléc-dekor – a monogram-ovál mint karácsonyfadísz, a mintából ismert pöttyözött arany zsinóron */
+.xhead{position:relative;overflow:hidden;background:var(--paper) url("../kepek/minta.webp") center/175px auto repeat}
+.xhead::before{content:"";position:absolute;inset:0;background:var(--paper);opacity:.9;pointer-events:none}
+.xhead .wrap{position:relative;z-index:1}
+.xdeco{position:absolute;inset:0;pointer-events:none;z-index:1}
+.xdeco .dsz{position:absolute;left:var(--x);top:0;width:80px;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%) scale(var(--s));transform-origin:top center;animation:xleng 6s ease-in-out var(--d) infinite alternate}
+.xdeco .dsz i{display:block;width:0;height:var(--h);border-left:1.5px dotted var(--gold)}
+.xdeco .dsz b{display:block;width:16px;height:9px;background:linear-gradient(90deg,#B8925A,#E6CF9E 45%,#A98450);border-radius:2px 2px 1px 1px;margin-bottom:-2px;position:relative;z-index:1}
+.xdeco .dsz img{display:block;width:79px;max-width:none;height:auto;filter:drop-shadow(0 4px 6px rgba(13,27,47,.12))}
+.xdeco .masni{position:absolute;width:40px;left:50%;top:calc(var(--h) - 10px);transform:translateX(-50%);z-index:2}
+.xdeco .lil{position:absolute;left:var(--x);top:var(--y);width:var(--w);opacity:.75}
+.xdeco .pont{position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.55;box-shadow:0 0 6px rgba(203,167,110,.7)}
+@keyframes xleng{from{rotate:-2.2deg}to{rotate:2.2deg}}
+@media (prefers-reduced-motion:reduce){.xdeco .dsz{animation:none}}
+@media (max-width:900px){.xdeco .dsz:nth-of-type(2),.xdeco .dsz:nth-of-type(5){display:none}}
+@media (max-width:640px){.xdeco .dsz{--s:.5 !important}.xdeco .dsz:nth-of-type(1){--x:10% !important;--h:40px !important}.xdeco .dsz:nth-of-type(6){--x:90% !important;--h:70px !important}.xdeco .dsz:nth-of-type(3),.xdeco .dsz:nth-of-type(4){display:none}.xdeco .lil,.xdeco .pont{display:none}.xhead .wrap{padding-top:40px}}
+
+/* 2026-12-03: hulló hópelyhek a karácsonyi fejlécben */
+.xdeco .hopehely{position:absolute;left:var(--x);top:-24px;width:calc(var(--m)*1.35);height:calc(var(--m)*1.35);color:var(--gold);filter:drop-shadow(0 0 2px rgba(203,167,110,.35));opacity:0;animation:xhull var(--t) linear var(--k) infinite;will-change:transform}
+.xdeco .hopehely.kicsi{color:#A9B6C6}
+@keyframes xhull{
+  0%{transform:translate(0,0) rotate(0deg);opacity:0}
+  10%{opacity:calc(var(--o) + .15)}
+  50%{transform:translate(var(--l),170px) rotate(160deg)}
+  85%{opacity:calc(var(--o) + .15)}
+  100%{transform:translate(0,340px) rotate(320deg);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.xdeco .hopehely{display:none}}
+@media (max-width:640px){.xdeco .hopehely:nth-of-type(3n){display:none}}
