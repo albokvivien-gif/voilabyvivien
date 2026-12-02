@@ -48,7 +48,7 @@
         datum: ertek('datum') || null,
         letszam: ertek('letszam') ? parseInt(ertek('letszam'), 10) : null,
         desszertek: desszertek,
-        uzenet: ertek('uzenet'),
+        uzenet: ertek('uzenet') + (ertek('atvetel') ? '\n\nÁtvétel helye: ' + ertek('atvetel') : '') + (form.elements['aszf'] && form.elements['aszf'].checked ? '\nAz ÁSZF-et és a 30% foglaló feltételét elfogadta.' : ''),
         kep: kepUt,
         hozzajarulas: form.elements['adatkezeles'].checked
       };

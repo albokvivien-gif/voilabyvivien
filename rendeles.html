@@ -147,7 +147,7 @@
 </div>
 <script src="vendor/supabase-2.116.0.js"></script>
 <script src="beallitasok.js"></script>
-<script src="urlap.js"></script>
+<script src="urlap.js?v=20261203"></script>
 <script>
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{
   document.querySelectorAll(a.dataset.pick==='all'?'.picks input':'.picks input[data-id="'+a.dataset.pick+'"]').forEach(c=>c.checked=true);
@@ -163,6 +163,13 @@ document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',(
   const d=document.getElementById('f-datum'); if(d) d.required=true; // rendelésnél kell az átvétel napja
   const b=document.querySelector('#urlapForm button[type=submit]'); if(b) b.textContent='Rendelés elküldése';
   const a=document.getElementById('f-alkalom'); if(a) for(const o of a.options){ if(/karácsony/i.test(o.text)){ a.value=o.value||o.text; break; } }
+  // karácsonyi rendelés: átvétel dec. 18–23., hely választása, ÁSZF elfogadása
+  const pk=document.querySelector('.picks'); if(pk) pk.hidden=true; // a mini desszertek itt nem relevánsak
+  if(d){ d.min='2026-12-18'; d.max='2026-12-23'; const l=d.closest('label'); if(l){ const s=l.querySelector('span'); if(s) s.innerHTML='Átvétel napja <em>(dec. 18–23.)</em>'; } }
+  const sor=d&&d.closest('.row');
+  if(sor) sor.insertAdjacentHTML('afterend','<div class="row"><label><span>Átvétel helye</span><select id="f-atvetel" name="atvetel" required><option value="">Válassz…</option><option>IV. kerület</option><option>XIII. kerület</option></select></label><p class="hint" style="align-self:end;margin:0 0 12px">A pontos címet a visszaigazoló e-mailben küldöm.</p></div>');
+  const c=document.getElementById('f-adatkezeles'), cl=c&&c.closest('label');
+  if(cl) cl.insertAdjacentHTML('beforebegin','<label class="consent"><input type="checkbox" id="f-aszf" name="aszf" value="elfogadom" required><span style="font-size:14px;letter-spacing:0;text-transform:none;margin:0;color:var(--ink-2)">Elfogadom az <a href="aszf.html" target="_blank" style="color:var(--gold-ink)">Általános Szerződési Feltételeket</a>, és tudomásul veszem, hogy a rendelés a végösszeg 30%-ának megfelelő foglaló átutalásával válik véglegessé.</span></label>');
 })();
 </script>
 </main>
@@ -176,6 +183,7 @@ document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',(
       <a href="rendeles.html">Rendelés</a>
       <a href="https://www.instagram.com/voila.by.vivi/" rel="noopener">Instagram</a>
       <a href="impresszum.html">Impresszum</a>
+      <a href="aszf.html">ÁSZF</a>
       <a href="adatkezeles.html">Adatkezelés</a>
     </nav>
     <small>© <span data-ev>2026</span> Voila by Vivien · Little Moments, Big Memories</small>
