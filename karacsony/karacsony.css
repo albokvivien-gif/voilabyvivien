@@ -77,3 +77,14 @@
 }
 @media (prefers-reduced-motion:reduce){.xdeco .hopehely{display:none}}
 @media (max-width:640px){.xdeco .hopehely:nth-of-type(3n){display:none}}
+
+/* 2026-12-03: a bitképes dísz helyett vektoros gömbök mini logóval */
+.xdeco .dsz img{display:none}
+.xdeco .dsz b{display:none}
+.xdeco .dsz .gomb{display:block;width:72px;height:85px;margin-top:-13px;overflow:visible;filter:drop-shadow(0 6px 8px rgba(13,27,47,.18))}
+.xdeco .masni{top:calc(var(--h) - 4px);width:34px}
+
+/* 2026-12-03: a feltételek szövege ne csússzon a címkék alá */
+.xinfo-list li{display:grid;grid-template-columns:140px 1fr;column-gap:14px;align-items:baseline}
+.xinfo-list b{min-width:0;margin:0}
+@media (max-width:640px){.xinfo-list li{display:block}.xinfo-list b{display:block;margin:0 0 2px}}
