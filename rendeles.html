@@ -147,7 +147,7 @@
 </div>
 <script src="vendor/supabase-2.116.0.js"></script>
 <script src="beallitasok.js"></script>
-<script src="urlap.js?v=20261203"></script>
+<script src="urlap.js?v=20261204"></script>
 <script>
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{
   document.querySelectorAll(a.dataset.pick==='all'?'.picks input':'.picks input[data-id="'+a.dataset.pick+'"]').forEach(c=>c.checked=true);
@@ -157,19 +157,51 @@ document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',(
   const b=document.querySelector('#urlapForm button[type=submit]'); if(b) b.textContent='Rendelés elküldése';
   setTimeout(()=>{const n=document.querySelector('input[name=nev]'); if(n) n.focus({preventScroll:true});},400);
 }));
-(function(){ // a Karácsony oldalról érkező érdeklődés előtöltése
+(function(){ // karácsonyi rendelés: egyszerűsített űrlap
   const k=new URLSearchParams(location.search).get('karacsony'); if(!k) return;
-  const u=document.getElementById('f-uzenet'); if(u&&!u.value.trim()) u.value='Szeretném megrendelni a karácsonyi kínálatból: '+k+'.';
-  const d=document.getElementById('f-datum'); if(d) d.required=true; // rendelésnél kell az átvétel napja
-  const b=document.querySelector('#urlapForm button[type=submit]'); if(b) b.textContent='Rendelés elküldése';
+  const f=document.getElementById('urlapForm'); if(!f) return;
+  const STY='font-size:14px;letter-spacing:0;text-transform:none;margin:0;color:var(--ink-2)';
+  // ami itt nem kell: telefon, alkalom, létszám, mini desszertek, inspirációs kép
+  const rejt=el=>{ if(!el) return; el.hidden=true; el.style.display='none'; el.querySelectorAll('input,select,textarea').forEach(i=>{i.required=false;}); };
+  const tel=document.getElementById('f-telefon'); rejt(tel&&tel.closest('.row'));
   const a=document.getElementById('f-alkalom'); if(a) for(const o of a.options){ if(/karácsony/i.test(o.text)){ a.value=o.value||o.text; break; } }
-  // karácsonyi rendelés: átvétel dec. 18–23., hely választása, ÁSZF elfogadása
-  const pk=document.querySelector('.picks'); if(pk) pk.hidden=true; // a mini desszertek itt nem relevánsak
-  if(d){ d.min='2026-12-18'; d.max='2026-12-23'; const l=d.closest('label'); if(l){ const s=l.querySelector('span'); if(s) s.innerHTML='Átvétel napja <em>(dec. 18–23.)</em>'; } }
-  const sor=d&&d.closest('.row');
-  if(sor) sor.insertAdjacentHTML('afterend','<div class="row"><label><span>Átvétel helye</span><select id="f-atvetel" name="atvetel" required><option value="">Válassz…</option><option>IV. kerület</option><option>XIII. kerület</option></select></label><p class="hint" style="align-self:end;margin:0 0 12px">A pontos címet a visszaigazoló e-mailben küldöm.</p></div>');
+  const d0=document.getElementById('f-datum'); if(d0){ d0.name='datum-regi'; d0.disabled=true; rejt(d0.closest('.row')); }
+  rejt(document.querySelector('.picks'));
+  const kep=document.getElementById('f-kep'); if(kep){ kep.disabled=true; rejt(kep.closest('label')); const h=kep.closest('label').nextElementSibling; if(h&&h.classList.contains('hint')) rejt(h); }
+  // új mezők a név és az e-mail után
+  const nevSor=document.getElementById('f-nev').closest('.row');
+  nevSor.insertAdjacentHTML('afterend',
+    '<label><span>Milyen terméket kérsz?</span><input id="f-termek" name="termek" required></label>'+
+    '<div class="row">'+
+      '<label><span>Átvétel helye</span><select id="f-atvetel" name="atvetel" required><option value="">Válassz…</option><option>IV. kerület</option><option>XIII. kerület</option></select></label>'+
+      '<label><span>Átvétel napja</span><select id="f-nap" name="datum" required></select></label>'+
+    '</div>'+
+    '<p class="hint" id="f-naphint" style="margin-top:-6px">A pontos címet és időpontot a visszaigazoló e-mailben küldöm.</p>');
+  const t=document.getElementById('f-termek'); t.value=k;
+  // átvételi napok: minden termék dec. 18–23.; a tarte-ok 4 db-os dobozai hétvégén is
+  const HETVEGE=['2026-12-06','2026-12-11','2026-12-13'];
+  const KARACSONY=['2026-12-18','2026-12-19','2026-12-20','2026-12-21','2026-12-22','2026-12-23'];
+  const HONAP=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
+  const NAP=['vasárnap','hétfő','kedd','szerda','csütörtök','péntek','szombat'];
+  const ma=new Date(); const maIso=ma.getFullYear()+'-'+String(ma.getMonth()+1).padStart(2,'0')+'-'+String(ma.getDate()).padStart(2,'0');
+  const cimke=iso=>{ const x=new Date(iso+'T12:00:00'); return HONAP[x.getMonth()]+' '+x.getDate()+'. ('+NAP[x.getDay()]+')'; };
+  const tarte=v=>/mont\s*blanc|áfonyás tarte|körtés tartelette/i.test(v)&&!/ünnepi asztal/i.test(v);
+  const nap=document.getElementById('f-nap');
+  function napok(){
+    const elozo=nap.value, napLista=(tarte(t.value)?HETVEGE:[]).concat(KARACSONY).filter(x=>x>maIso);
+    nap.innerHTML='<option value="">Válassz…</option>'+napLista.map(x=>'<option value="'+x+'">'+cimke(x)+'</option>').join('');
+    if(napLista.includes(elozo)) nap.value=elozo;
+  }
+  napok(); t.addEventListener('input',napok);
+  // megjegyzés: nem kötelező
+  const u=document.getElementById('f-uzenet');
+  if(u){ u.required=false; u.value=''; u.placeholder='Ha van még kérésed (több termék, felirat, időpont stb.), írd ide.'; u.rows=3;
+    const s=u.closest('label').querySelector('span'); if(s) s.innerHTML='Megjegyzés <em>(nem kötelező)</em>'; }
+  const b=f.querySelector('button[type=submit]'); if(b) b.textContent='Rendelés elküldése';
   const c=document.getElementById('f-adatkezeles'), cl=c&&c.closest('label');
-  if(cl) cl.insertAdjacentHTML('beforebegin','<label class="consent"><input type="checkbox" id="f-aszf" name="aszf" value="elfogadom" required><span style="font-size:14px;letter-spacing:0;text-transform:none;margin:0;color:var(--ink-2)">Elfogadom az <a href="aszf.html" target="_blank" style="color:var(--gold-ink)">Általános Szerződési Feltételeket</a>, és tudomásul veszem, hogy a rendelés a végösszeg 30%-ának megfelelő foglaló átutalásával válik véglegessé.</span></label>');
+  if(cl) cl.insertAdjacentHTML('beforebegin','<label class="consent"><input type="checkbox" id="f-aszf" name="aszf" value="elfogadom" required><span style="'+STY+'">Elfogadom az <a href="aszf.html" target="_blank" style="color:var(--gold-ink)">Általános Szerződési Feltételeket</a>, és tudomásul veszem, hogy a rendelés a végösszeg 30%-ának megfelelő foglaló átutalásával válik véglegessé.</span></label>');
+  const as=document.querySelector('#urlap aside');
+  if(as){ const ac=as.querySelector('.alt-contact'); as.innerHTML='<h2>Karácsonyi rendelés</h2><ul><li><b>1. Rendelés</b>Add meg, mit kérsz, hol és mikor veszed át.</li><li><b>2. Visszaigazolás</b>E-mailben jelentkezem az átvétel pontos címével és időpontjával, a foglaló összegével és a számlaszámmal.</li><li><b>3. Átvétel</b>December 18–23. között; a tarte-ok 4 db-os dobozai hétvégén is: dec. 6., 11. és 13.</li></ul>'; if(ac) as.appendChild(ac); }
 })();
 </script>
 </main>
