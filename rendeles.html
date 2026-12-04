@@ -147,7 +147,7 @@
 </div>
 <script src="vendor/supabase-2.116.0.js"></script>
 <script src="beallitasok.js"></script>
-<script src="urlap.js?v=20261204"></script>
+<script src="urlap.js?v=20261204b"></script>
 <script>
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{
   document.querySelectorAll(a.dataset.pick==='all'?'.picks input':'.picks input[data-id="'+a.dataset.pick+'"]').forEach(c=>c.checked=true);
@@ -173,7 +173,7 @@ document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',(
   nevSor.insertAdjacentHTML('afterend',
     '<label><span>Milyen terméket kérsz?</span><input id="f-termek" name="termek" required></label>'+
     '<div class="row">'+
-      '<label><span>Átvétel helye</span><select id="f-atvetel" name="atvetel" required><option value="">Válassz…</option><option>IV. kerület</option><option>XIII. kerület</option></select></label>'+
+      '<label><span>Átvétel helye</span><select id="f-atvetel" name="atvetel" required><option value="">Válassz…</option><option>IV. kerület</option><option>XIII. kerület</option><option value="Más helyszín (egyeztetés alapján)">Más helyszín Budapesten vagy környékén</option></select></label>'+
       '<label><span>Átvétel napja</span><select id="f-nap" name="datum" required></select></label>'+
     '</div>'+
     '<p class="hint" id="f-naphint" style="margin-top:-6px">A pontos címet és időpontot a visszaigazoló e-mailben küldöm.</p>');
@@ -193,15 +193,17 @@ document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',(
     if(napLista.includes(elozo)) nap.value=elozo;
   }
   napok(); t.addEventListener('input',napok);
+  const hely=document.getElementById('f-atvetel'), nh=document.getElementById('f-naphint');
+  hely.addEventListener('change',()=>{ const mas=/^Más/.test(hely.value); nh.textContent=mas?'Írd meg a megjegyzésben, hol vennéd át szívesen – egyeztetjük, és a visszaigazoló e-mailben megerősítem.':'A pontos címet és időpontot a visszaigazoló e-mailben küldöm.'; });
   // megjegyzés: nem kötelező
   const u=document.getElementById('f-uzenet');
   if(u){ u.required=false; u.value=''; u.placeholder='Ha van még kérésed (több termék, felirat, időpont stb.), írd ide.'; u.rows=3;
     const s=u.closest('label').querySelector('span'); if(s) s.innerHTML='Megjegyzés <em>(nem kötelező)</em>'; }
   const b=f.querySelector('button[type=submit]'); if(b) b.textContent='Rendelés elküldése';
   const c=document.getElementById('f-adatkezeles'), cl=c&&c.closest('label');
-  if(cl) cl.insertAdjacentHTML('beforebegin','<label class="consent"><input type="checkbox" id="f-aszf" name="aszf" value="elfogadom" required><span style="'+STY+'">Elfogadom az <a href="aszf.html" target="_blank" style="color:var(--gold-ink)">Általános Szerződési Feltételeket</a>, és tudomásul veszem, hogy a rendelés a végösszeg 30%-ának megfelelő foglaló átutalásával válik véglegessé.</span></label>');
+  if(cl) cl.insertAdjacentHTML('beforebegin','<label class="consent"><input type="checkbox" id="f-aszf" name="aszf" value="elfogadom" required><span style="'+STY+'">Elfogadom az <a href="aszf.html" target="_blank" style="color:var(--gold-ink)">Általános Szerződési Feltételeket</a>.</span></label>');
   const as=document.querySelector('#urlap aside');
-  if(as){ const ac=as.querySelector('.alt-contact'); as.innerHTML='<h2>Karácsonyi rendelés</h2><ul><li><b>1. Rendelés</b>Add meg, mit kérsz, hol és mikor veszed át.</li><li><b>2. Visszaigazolás</b>E-mailben jelentkezem az átvétel pontos címével és időpontjával, a foglaló összegével és a számlaszámmal.</li><li><b>3. Átvétel</b>December 18–23. között; a tarte-ok 4 db-os dobozai hétvégén is: dec. 6., 11. és 13.</li></ul>'; if(ac) as.appendChild(ac); }
+  if(as){ const ac=as.querySelector('.alt-contact'); as.innerHTML='<h2>Karácsonyi rendelés</h2><ul><li><b>1. Rendelés</b>Add meg, mit kérsz, hol és mikor veszed át.</li><li><b>2. Visszaigazolás</b>E-mailben jelentkezem az átvétel pontos címével és időpontjával. Fizetni átvételkor kell.</li><li><b>3. Átvétel</b>December 18–23. között; a tarte-ok 4 db-os dobozai hétvégén is: dec. 6., 11. és 13.</li></ul>'; if(ac) as.appendChild(ac); }
 })();
 </script>
 </main>
