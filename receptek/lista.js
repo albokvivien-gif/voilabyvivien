@@ -1,6 +1,7 @@
 // Receptlista – ezt a fájlt a "Receptlista frissítése" program írja újra.
 // Kézzel is szerkeszthető: minden recept egy { } blokk, vesszővel elválasztva. A sorrend = a megjelenés sorrendje.
 window.RECEPTEK = [
+  { fajl: "biscoff-cookie.html", cim: "Biscoff stuffed cookie", leiras: "Nagy, puha közepű cookie fehér csokoládéval és Biscoff kekszdarabokkal, a belsejében Biscoff krémmel töltve.", kategoria: "Desszertek", kep: "biscoff-cookie.webp" },
   { fajl: "pavlova-meggyzselevel.html", cim: "Pavlova meggyzselével", leiras: "Ropogós héjú, pillekönnyű pavlova selymes mascarpone-krémmel és savanykás meggyzselével.", kategoria: "Desszertek", kep: "pavlova-meggyzselevel.webp" },
   { fajl: "epres-choux.html", cim: "Epres choux à la crème", leiras: "Ropogós craquelin, selymes vaníliás krém és egy kis folyós eper a kalap alatt.", kategoria: "Desszertek", kep: "epres-choux.webp" },
   { fajl: "fraisier.html", cim: "Fraisier klasszikus", leiras: "A klasszikus francia epertorta: genovai piskóta, selymes mousseline krém és friss eperfal.", kategoria: "Torták", kep: "fraisier.webp" },
